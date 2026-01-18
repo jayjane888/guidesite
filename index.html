@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>국가 군사부 중앙청사 | CENTRAL MILITARY ADMINISTRATION</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+    :root {
+      --cyber-blue: #00f2ff;
+      --cyber-accent: #2563eb;
+      --cyber-light: #f8fafc;
+      --ink: #0b1220;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--cyber-light);
+      color: #0f172a;
+      overflow-x: hidden;
+      margin: 0;
+    }
+    .header-font { font-family: 'Orbitron', sans-serif; }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      box-shadow: 0 6px 30px rgba(2, 6, 23, 0.05);
+    }
+    .neo-card {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid transparent;
+    }
+    .neo-card:hover {
+      border-color: rgba(0, 242, 255, 0.85);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(0, 242, 255, 0.12);
+    }
+
+    .nav-link.active-tab {
+      border-bottom: 3px solid var(--cyber-accent);
+      color: var(--cyber-accent) !important;
+    }
+
+    .image-placeholder {
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #cbd5e1;
+      color: #94a3b8;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+    .image-placeholder span {
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .imgbox { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .imgbox img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .imgbox .ph { width: 100%; height: 100%; display:flex; align-items:center; justify-content:center; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-content { display: none; animation: slideUp 0.35s ease-out forwards; }
+    .page-content.active { display: block; }
+
+    .tag { border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 900; letter-spacing: .04em; display:inline-flex; align-items:center; gap:6px;}
+    .tag-s { background:#fee2e2; color:#b91c1c; border: 1px solid #fecaca; }
+    .tag-a { background:#ffedd5; color:#c2410c; border: 1px solid #fed7aa; }
+    .tag-b { background:#ede9fe; color:#6d28d9; border: 1px solid #ddd6fe; }
+    .tag-c { background:#f0f9ff; color:#0284c7; border: 1px solid #bae6fd; }
+    .tag-ok{ background:#dcfce7; color:#166534; border: 1px solid #bbf7d0; }
+    .tag-warn{ background:#ffedd5; color:#9a3412; border: 1px solid #fed7aa; }
+    .tag-bad{ background:#fee2e2; color:#991b1b; border: 1px solid #fecaca; }
+
+    .modal {
+      display:none;
+      position: fixed;
+      z-index: 1000;
+      inset:0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 18px;
+    }
+    .modal.active { display:flex; align-items:center; justify-content:center; }
+    .modal-card {
+      width: min(860px, 100%);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.40);
+      background: white;
+    }
+    .modal-body::-webkit-scrollbar { width: 8px; }
+    .modal-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    .kv { display:grid; grid-template-columns: 180px 1fr; gap: 10px 14px; }
+    @media (max-width: 720px){ .kv { grid-template-columns: 1fr; } }
+    .kv .k { font-size: 11px; font-weight: 900; color: #2563eb; text-transform: uppercase; letter-spacing: .06em; }
+    .kv .v { font-size: 14px; color:#334155; line-height:1.6; font-weight: 700; }
+
+    .cyber-bg {
+      background:
+        radial-gradient(1200px 500px at 30% 0%, rgba(0,242,255,.12), transparent 55%),
+        radial-gradient(800px 400px at 80% 10%, rgba(37,99,235,.10), transparent 60%),
+        linear-gradient(180deg, rgba(248,250,252,1), rgba(241,245,249,1));
+    }
+
+    .cyber-poster {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(37, 99, 235, 0.14);
+      background:
+        radial-gradient(900px 260px at 20% 0%, rgba(0,242,255,.14), transparent 62%),
+        radial-gradient(700px 240px at 85% 30%, rgba(37,99,235,.12), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.95), rgba(248,250,252,.92));
+      box-shadow: 0 18px 55px rgba(2, 6, 23, 0.10);
+      position: relative;
+    }
+    .cyber-poster:before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(2,6,23,.06) 1px, transparent 1px) 0 0/26px 26px,
+        linear-gradient(0deg, rgba(2,6,23,.04) 1px, transparent 1px) 0 0/26px 26px;
+      opacity:.35;
+      pointer-events:none;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2,6,23,.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      z-index: 999;
+    }
+    .drawer-overlay.active { display:block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(360px, 88vw);
+      background: rgba(255,255,255,.92);
+      border-left: 1px solid rgba(37,99,235,.12);
+      box-shadow: -20px 0 60px rgba(2,6,23,.18);
+      transform: translateX(110%);
+      transition: transform .22s ease;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.active { transform: translateX(0); }
+    .drawer-link.active {
+      background: rgba(37,99,235,.08);
+      border-color: rgba(37,99,235,.25);
+      color: #1d4ed8;
+    }
+
+    /* =========================
+   CURSOR FOLLOW TEXT
+   ========================= */
+    #cursorSecureTag {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translate(-9999px, -9999px); /* 초기 숨김 */
+      z-index: 9999;
+      pointer-events: none;
+
+      font-family: 'Orbitron', 'Noto Sans KR', sans-serif;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+
+      font-size: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+
+      color: rgba(0, 242, 255, 0.95);
+      background: rgba(11, 18, 32, 0.55);
+      border: 1px solid rgba(0, 242, 255, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 242, 255, 0.12);
+
+      backdrop-filter: blur(8px);
+
+      /* 살짝 반짝이는 느낌 */
+      text-shadow: 0 0 10px rgba(0, 242, 255, 0.25);
+
+      /* 부드럽게 따라오게 */
+      transition: opacity .18s ease, transform .06s linear;
+      opacity: 0;
+    }
+    /* 마우스가 페이지 위에 있을 때만 보이기 */
+    #cursorSecureTag.on {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="cyber-bg">
+<div id="cursorSecureTag" aria-hidden="true">보안접속</div>
+  <!-- NAV -->
+  <nav class="sticky top-0 z-50 glass-panel border-b border-blue-100">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <button class="flex items-center space-x-3 cursor-pointer" data-view="main" type="button" aria-label="메인으로 이동">
+        <div class="w-10 h-10 bg-blue-700 rounded flex items-center justify-center text-white font-black text-xl header-font shadow-lg">MA</div>
+        <div class="text-left">
+          <h1 class="text-sm font-black leading-tight tracking-tighter">국가 군사부 중앙청사</h1>
+          <p class="text-[10px] header-font text-blue-600 tracking-widest">CENTRAL MILITARY ADMINISTRATION</p>
+        </div>
+      </button>
+
+      <!-- Desktop -->
+      <div class="hidden md:flex space-x-10 font-black text-slate-500 text-sm">
+        <button data-view="main" class="nav-link active-tab hover:text-blue-600 py-5 transition-all" type="button">청사소식</button>
+        <button data-view="world" class="nav-link hover:text-blue-600 py-5 transition-all" type="button">세계관 매뉴얼</button>
+        <button data-view="tf486" class="nav-link hover:text-blue-600 py-5 transition-all" type="button">TF 486</button>
+        <button data-view="institutions" class="nav-link hover:text-blue-600 py-5 transition-all" type="button">관련 기관</button>
+        <button data-view="wanted" class="nav-link hover:text-blue-600 py-5 transition-all" type="button">현상수배</button>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <div class="hidden sm:flex flex-col items-end mr-1">
+          <span class="text-[9px] font-black text-slate-400">ACCESS LEVEL</span>
+          <span class="text-xs font-black text-blue-600">S-CLEARANCE</span>
+        </div>
+        <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500">
+          <i class="fas fa-user"></i>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="openDrawerBtn" type="button" class="md:hidden ml-1 w-10 h-10 rounded-xl border border-slate-200 bg-white/70 hover:bg-white flex items-center justify-center text-slate-600"
+                aria-label="메뉴 열기">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+  <aside id="drawer" class="drawer" aria-label="모바일 메뉴">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-blue-700 rounded flex items-center justify-center text-white font-black text-xl header-font shadow-lg">MA</div>
+        <div>
+          <p class="text-sm font-black leading-tight">중앙청사 메뉴</p>
+          <p class="text-[10px] header-font text-blue-600 tracking-widest">SECURE NAV</p>
+        </div>
+      </div>
+      <button id="closeDrawerBtn" type="button" class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600"
+              aria-label="메뉴 닫기">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="p-5 space-y-3">
+      <button data-view="main" class="drawer-link w-full text-left p-4 rounded-2xl border border-slate-200 bg-white/70 hover:bg-white transition flex items-center justify-between">
+        <span class="font-black text-slate-800">청사소식</span><i class="fas fa-angle-right text-slate-400"></i>
+      </button>
+      <button data-view="world" class="drawer-link w-full text-left p-4 rounded-2xl border border-slate-200 bg-white/70 hover:bg-white transition flex items-center justify-between">
+        <span class="font-black text-slate-800">세계관 매뉴얼</span><i class="fas fa-angle-right text-slate-400"></i>
+      </button>
+      <button data-view="tf486" class="drawer-link w-full text-left p-4 rounded-2xl border border-slate-200 bg-white/70 hover:bg-white transition flex items-center justify-between">
+        <span class="font-black text-slate-800">TF 486</span><i class="fas fa-angle-right text-slate-400"></i>
+      </button>
+      <button data-view="institutions" class="drawer-link w-full text-left p-4 rounded-2xl border border-slate-200 bg-white/70 hover:bg-white transition flex items-center justify-between">
+        <span class="font-black text-slate-800">관련 기관</span><i class="fas fa-angle-right text-slate-400"></i>
+      </button>
+      <button data-view="wanted" class="drawer-link w-full text-left p-4 rounded-2xl border border-slate-200 bg-white/70 hover:bg-white transition flex items-center justify-between">
+        <span class="font-black text-slate-800">현상수배</span><i class="fas fa-angle-right text-slate-400"></i>
+      </button>
+
+      <div class="mt-5 p-4 rounded-2xl bg-blue-50 border border-blue-100">
+        <p class="text-[10px] font-black text-blue-700 header-font tracking-widest">S-CLEARANCE NOTICE</p>
+        <p class="text-xs text-blue-900 font-semibold mt-1 leading-relaxed">
+          민감 정보는 “현상수배”에서 요약 형태로 제공됩니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-auto p-5 border-t border-slate-200 text-[10px] text-slate-400 font-black header-font tracking-widest">
+      CENTRAL MILITARY ADMINISTRATION · MOBILE PORTAL
+    </div>
+  </aside>
+
+  <!-- 1) MAIN PAGE -->
+  <div id="main" class="page-content active max-w-7xl mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- LEFT -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl group bg-white border border-slate-200">
+          <!-- HERO IMAGE (자동 주입) -->
+          <div class="absolute inset-0 imgbox" data-img="main_hero" data-alt="중앙청사 메인 전경 이미지 가로형"></div>
+
+          <!-- Fallback gradient overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+
+          <div class="absolute inset-0 p-10 flex flex-col justify-end">
+            <div class="mb-2 inline-block bg-blue-600 text-white text-[10px] font-black px-2 py-1 rounded">PUBLIC NOTICE</div>
+            <h2 class="text-3xl font-black text-white mb-2 leading-tight">
+              신인류와 구인류의 조화,<br>게이트 너머의 평화를 수호합니다.
+            </h2>
+            <p class="text-slate-300 text-sm max-w-lg">
+              게이트 출현 이후, 에스퍼·가이드·일반인이 공존하는 개편된 사회에서 중앙청사는 24시간 대응 체계를 유지합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <button class="glass-panel p-4 rounded-xl text-center hover:shadow-md transition-all cursor-pointer" type="button" data-view="world">
+            <i class="fas fa-book text-blue-600 text-xl mb-1"></i>
+            <p class="text-xs font-black">세계관 매뉴얼</p>
+          </button>
+          <button class="glass-panel p-4 rounded-xl text-center hover:shadow-md transition-all cursor-pointer" type="button" data-view="tf486">
+            <i class="fas fa-users text-blue-600 text-xl mb-1"></i>
+            <p class="text-xs font-black">TF 486 명부</p>
+          </button>
+          <button class="glass-panel p-4 rounded-xl text-center hover:shadow-md transition-all cursor-pointer" type="button" data-view="institutions">
+            <i class="fas fa-building-columns text-blue-600 text-xl mb-1"></i>
+            <p class="text-xs font-black">관련 기관</p>
+          </button>
+          <button class="glass-panel p-4 rounded-xl text-center hover:shadow-md transition-all cursor-pointer" type="button" data-view="wanted">
+            <i class="fas fa-biohazard text-red-500 text-xl mb-1"></i>
+            <p class="text-xs font-black">현상수배</p>
+          </button>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-lg flex items-center">
+              <span class="w-1 h-5 bg-blue-600 mr-2"></span>운영 요약
+            </h3>
+            <span class="text-[10px] font-black text-slate-400 header-font tracking-widest">OPS BRIEF</span>
+          </div>
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl p-4 border border-slate-100">
+              <p class="text-[11px] font-black text-blue-600">GATE</p>
+              <p class="text-sm font-bold text-slate-800 mt-1">공략 제한 시간 존재</p>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed font-semibold">시간 내 공략 실패 시 붕괴 → 재앙 발생. 내부는 다변 환경.</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-slate-100">
+              <p class="text-[11px] font-black text-blue-600">EROSION</p>
+              <p class="text-sm font-bold text-slate-800 mt-1">침식도 100% = 폭주</p>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed font-semibold">에스퍼는 능력 사용 시 침식. 가이딩으로만 저감 가능.</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-slate-100">
+              <p class="text-[11px] font-black text-blue-600">MATCHING</p>
+              <p class="text-sm font-bold text-slate-800 mt-1">매칭률이 효율 좌우</p>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed font-semibold">낮을수록 거부반응/고통. 큰 충격 시 변동 가능.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl">
+          <h3 class="font-black text-lg flex items-center mb-4">
+            <span class="w-1 h-5 bg-blue-600 mr-2"></span>핵심 용어
+            <span class="ml-3 text-[10px] font-black text-slate-400 header-font tracking-widest">GLOSSARY</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white border border-slate-100 rounded-xl p-4">
+              <p class="font-black text-blue-700">에스퍼</p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed font-semibold">침식되는 존재. 가이딩을 “받는 것”만 가능.</p>
+            </div>
+            <div class="bg-white border border-slate-100 rounded-xl p-4">
+              <p class="font-black text-blue-700">가이드</p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed font-semibold">침식되지 않음. 가이딩을 “하는 것”만 가능.</p>
+            </div>
+            <div class="bg-white border border-slate-100 rounded-xl p-4">
+              <p class="font-black text-blue-700">가이딩 단계</p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed font-semibold">방사 &lt; 접촉 &lt; 점막(임계 시 강력 단계).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="space-y-6">
+        <div class="glass-panel p-6 rounded-2xl h-full">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="font-black text-lg flex items-center">
+              <span class="w-1 h-5 bg-blue-600 mr-2"></span>중앙청사 뉴스
+            </h3>
+            <i class="fas fa-plus text-slate-300 text-xs"></i>
+          </div>
+          <div class="space-y-5">
+            <div class="group cursor-pointer">
+              <p class="text-[11px] text-blue-500 font-black mb-1">OPERATION</p>
+              <h4 class="text-sm font-black group-hover:text-blue-600 transition-colors">제7동굴 게이트 완전 폐쇄 성공 알림</h4>
+              <p class="text-xs text-slate-400 mt-1">2024.05.21 | 전략홍보실</p>
+            </div>
+            <div class="group cursor-pointer">
+              <p class="text-[11px] text-orange-500 font-black mb-1">MEDICAL</p>
+              <h4 class="text-sm font-black group-hover:text-blue-600 transition-colors">가이딩 대체약 '에테르-X' 임상 결과</h4>
+              <p class="text-xs text-slate-400 mt-1">2024.05.20 | 관리국 연구팀</p>
+            </div>
+            <div class="group cursor-pointer">
+              <p class="text-[11px] text-red-500 font-black mb-1">SECURITY</p>
+              <h4 class="text-sm font-black group-hover:text-blue-600 transition-colors">미등록 발현자 범죄 예방 특별 단속 기간</h4>
+              <p class="text-xs text-slate-400 mt-1">2024.05.19 | 정보부 보안팀</p>
+            </div>
+            <div class="group cursor-pointer">
+              <p class="text-[11px] text-slate-500 font-black mb-1">LIFE</p>
+              <h4 class="text-sm font-black group-hover:text-blue-600 transition-colors">수도권 가이드 전용 주거 단지 분양 안내</h4>
+              <p class="text-xs text-slate-400 mt-1">2024.05.18 | 복지지원과</p>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-100">
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <p class="text-[10px] text-blue-600 font-black mb-1">EMERGENCY CALL</p>
+              <p class="text-xl font-black text-blue-900 header-font tracking-tighter">02-486-91XX</p>
+              <p class="text-[10px] text-blue-400 mt-1">에스퍼 폭주 및 게이트 붕괴 신고 전용</p>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-100">
+          <h3 class="font-black text-lg flex items-center mb-4">
+            <span class="w-1 h-5 bg-blue-600 mr-2"></span>운영 공지
+          </h3>
+          <div class="bg-white border border-slate-100 rounded-xl p-4">
+            <p class="text-xs text-slate-500 font-semibold leading-relaxed">
+              C등급 이상 성인 발현자 의무복무 대상자 안내는 <span class="font-black text-blue-700">관리국</span> 규정에 따릅니다.
+              현장 임무 관련 문의는 각 지휘 라인을 통해 진행하세요.
+            </p>
+ 
+        </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2) WORLD PAGE -->
+  <div id="world" class="page-content max-w-7xl mx-auto px-4 py-8">
+    <h2 class="text-3xl font-black mb-2 header-font">WORLD MANUAL</h2>
+    <p class="text-slate-500 mb-10 pb-2 border-b">발현자 사회의 기초 이해와 중앙청사 표준 지침</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <section class="space-y-8">
+        <div>
+          <h3 class="text-xl font-black text-blue-700 mb-4 flex items-center">
+            <i class="fas fa-info-circle mr-2"></i> 배경·역사 요약
+          </h3>
+          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+            <p class="text-sm text-slate-600 leading-relaxed font-semibold">
+              ✔️ 근미래, ‘게이트’ 출현 이후 에스퍼·가이드·일반인이 공존하는 사회로 재편되었습니다.
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed font-semibold">
+              ✔️ 발현자 비율: 에스퍼 약 10%, 가이드 약 7%(고등급일수록 극소수).
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed font-semibold">
+              ✔️ C등급 이상의 성인 발현자 → 군 의무 복무. 에스퍼 특수부대는 대중적 주목을 받습니다.
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed font-semibold">
+              ✔️ 사회적으로 에스퍼-가이드 관계는 이성/동성을 막론하고 비교적 수용적입니다.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-black text-blue-700 mb-4 flex items-center">
+            <i class="fas fa-door-open mr-2"></i> 게이트(Gate)
+          </h3>
+          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+            <ul class="text-sm text-slate-600 leading-relaxed list-disc pl-5 space-y-2 font-semibold">
+              <li>타차원의 괴수와 자원이 공존하는 통로</li>
+              <li>게이트별 정해진 시간 내 공략 실패 시 붕괴 → 재앙</li>
+              <li>내부환경: 동굴/해안/바다/사막/늪/숲 등</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-8">
+        <div>
+          <h3 class="text-xl font-black text-blue-700 mb-4 flex items-center">
+            <i class="fas fa-wave-square mr-2"></i> 침식도 & 매칭률
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 bg-white rounded-2xl border border-slate-100 shadow-sm">
+              <h5 class="font-black text-sm mb-2 text-slate-800">침식도 (Erosion)</h5>
+              <p class="text-xs text-slate-500 leading-relaxed font-semibold">
+                에스퍼가 능력을 사용할 때마다 정신·육체가 침식. 100% 도달 시 폭주.
+              </p>
+            </div>
+            <div class="p-5 bg-white rounded-2xl border border-slate-100 shadow-sm">
+              <h5 class="font-black text-sm mb-2 text-slate-800">매칭률 (Matching Rate)</h5>
+              <p class="text-xs text-slate-500 leading-relaxed font-semibold">
+                가이드-에스퍼 선천 적합도(0~100). 낮을수록 거부반응/고통. 큰 충격 시 변동 가능.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-black text-blue-700 mb-4 flex items-center">
+            <i class="fas fa-medkit mr-2"></i> 가이딩 단계 가이드
+          </h3>
+          <div class="space-y-4">
+            <div class="flex items-start space-x-4 p-5 border border-slate-200 rounded-2xl hover:bg-white hover:shadow-md transition-all">
+              <div class="w-12 h-12 bg-green-100 text-green-700 flex items-center justify-center rounded-xl font-black flex-shrink-0">방사</div>
+              <div>
+                <h4 class="font-black text-sm">방사 (Radiation)</h4>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed font-semibold">비접촉. 효율은 낮으나 다수를 동시에 정화 가능.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4 p-5 border border-slate-200 rounded-2xl hover:bg-white hover:shadow-md transition-all">
+              <div class="w-12 h-12 bg-yellow-100 text-yellow-700 flex items-center justify-center rounded-xl font-black flex-shrink-0">접촉</div>
+              <div>
+                <h4 class="font-black text-sm">접촉 (Contact)</h4>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed font-semibold">손잡기/포옹 등 신체 접촉. 군 내부 권장 정규 단계.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4 p-5 border border-slate-200 rounded-2xl hover:bg-white hover:shadow-md transition-all">
+              <div class="w-12 h-12 bg-red-100 text-red-700 flex items-center justify-center rounded-xl font-black flex-shrink-0">점막</div>
+              <div>
+                <h4 class="font-black text-sm">점막 (Mucosal)</h4>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed font-semibold">
+                  강력 단계. 침식도가 너무 높을 경우 필수적일 수 있음(세부 규정은 작전 지침).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-xl relative overflow-hidden">
+          <i class="fas fa-shield-virus absolute -right-4 -bottom-4 text-8xl opacity-10"></i>
+          <h4 class="font-black mb-3 flex items-center"><i class="fas fa-triangle-exclamation mr-2 text-yellow-300"></i> 게이트 붕괴 경보</h4>
+          <p class="text-xs leading-relaxed opacity-80 font-semibold">
+            제한 시간 종료 시 붕괴가 시작됩니다. 내부 괴수/차원 잔해가 유출되는 재앙을 방지하기 위해 즉각 파견이 필요합니다.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 3) TF486 PAGE -->
+  <div id="tf486" class="page-content max-w-7xl mx-auto px-4 py-8">
+    <div class="flex justify-between items-end mb-10 border-b-2 border-blue-600 pb-4">
+      <div>
+        <h2 class="text-3xl font-black header-font">TASK FORCE 486</h2>
+        <p class="text-slate-500 mt-1">테러 및 발현자 실종 사건 대응을 위한 비밀 정예 임시팀</p>
+      </div>
+      <div class="hidden md:flex space-x-4">
+        <span class="text-[10px] font-black text-slate-400 border border-slate-200 px-3 py-1 rounded-full uppercase tracking-tighter">Unit: Special Ops</span>
+        <span class="text-[10px] font-black text-red-500 border border-red-200 px-3 py-1 rounded-full uppercase tracking-tighter">Security: Level S</span>
+      </div>
+    </div>
+
+    <!-- TF486 HERO IMAGE -->
+    <div class="h-68 mb-8 rounded-2xl overflow-hidden border border-slate-200 bg-white">
+      <div class="imgbox" data-img="tf486_hero" data-alt="TF486 팀/훈련장 전경 이미지"></div>
+    </div>
+
+    <div id="tf486Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"></div>
+
+    <div class="mt-12 glass-panel p-8 rounded-3xl border border-blue-50">
+      <h3 class="text-xl font-black mb-6 flex items-center">
+        <i class="fas fa-map-marker-alt mr-3 text-blue-600"></i> 국가 군사부 훈련장 기숙사 (TF486 전용 구역)
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="space-y-2">
+          <h5 class="font-black text-slate-800 border-b pb-1">거주 시설</h5>
+          <ul class="text-xs text-slate-500 space-y-1 font-semibold">
+            <li>훈련장 연계 기숙사</li>
+            <li>개인방(욕실 포함)</li>
+            <li>공동 샤워시설 / 휴게실</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <h5 class="font-black text-slate-800 border-b pb-1">전투 지원</h5>
+          <ul class="text-xs text-slate-500 space-y-1 font-semibold">
+            <li>임무 브리핑 룸</li>
+            <li>상황실 연동 모니터링</li>
+            <li>능력 대응 장비 보관</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <h5 class="font-black text-slate-800 border-b pb-1">기밀 구역</h5>
+          <ul class="text-xs text-slate-500 space-y-1 font-semibold">
+            <li>지하 비밀 보안룸</li>
+            <li>폐쇄망 서버 구역</li>
+            <li>기록 보관/분석 공간</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <h5 class="font-black text-slate-800 border-b pb-1">의료·가이딩</h5>
+          <ul class="text-xs text-slate-500 space-y-1 font-semibold">
+            <li>침식도 점검 라인</li>
+            <li>응급 대응 키트</li>
+            <li>가이딩 협조 체계</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4) INSTITUTIONS PAGE -->
+  <div id="institutions" class="page-content max-w-7xl mx-auto px-4 py-8">
+    <div class="flex items-end justify-between mb-10 border-b-2 border-blue-600 pb-4">
+      <div>
+        <h2 class="text-3xl font-black header-font">RELATED INSTITUTIONS</h2>
+        <p class="text-slate-500 mt-1">기관 일람 및 관계 요약(가상)</p>
+      </div>
+      <span class="text-[10px] font-black text-slate-400 border border-slate-200 px-3 py-1 rounded-full uppercase tracking-tighter">Index: Secure</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <section>
+        <h3 class="text-2xl font-black mb-8 flex items-center border-l-4 border-blue-600 pl-4">
+          기관 일람 <span class="ml-3 text-xs font-normal text-slate-400 uppercase">Institution Index</span>
+        </h3>
+        <div id="allyOrgList" class="space-y-4"></div>
+
+        <div class="mt-10">
+          <h4 class="text-lg font-black mb-4 flex items-center">
+            <span class="w-1 h-5 bg-blue-600 mr-2"></span>주요 인물
+          </h4>
+          <div id="allyPeopleGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <section class="space-y-8">
+        <div class="glass-panel p-6 rounded-3xl">
+          <h3 class="font-black text-lg flex items-center">
+            <span class="w-1 h-5 bg-blue-600 mr-2"></span>관계 요약
+            <span class="ml-3 text-[10px] font-black text-slate-400 header-font tracking-widest">FLOW</span>
+          </h3>
+
+          <div class="mt-5 grid grid-cols-1 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5">
+              <p class="font-black text-slate-800 flex items-center gap-2"><i class="fas fa-shield"></i> 국가 군사부</p>
+              <p class="text-xs text-slate-500 mt-2 font-semibold leading-relaxed">
+                국가 수호 및 국민 보호. C등급 이상 성인 발현자 의무 복무. TF486은 비밀 조사 라인.
+              </p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-5">
+              <p class="font-black text-slate-800 flex items-center gap-2"><i class="fas fa-id-card"></i> 에스퍼-가이드 관리국</p>
+              <p class="text-xs text-slate-500 mt-2 font-semibold leading-relaxed">
+                등급판정·교육·매칭·보호·배치 총괄. 강제 매칭은 법적으로 불가. 가이드 안전 전담 체계 운용.
+              </p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-5">
+              <p class="font-black text-slate-800 flex items-center gap-2"><i class="fas fa-industry"></i> 게이트 기업 ‘사성’</p>
+              <p class="text-xs text-slate-500 mt-2 font-semibold leading-relaxed">
+                자원 연구/상업화, 약물·장비 개발. 이익 우선으로 안전 경시 보고가 존재.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cyber-poster p-8">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+              <div>
+                <p class="text-[10px] font-black text-slate-400 header-font tracking-widest">CENTRAL CYBER BULLETIN</p>
+                <h3 class="text-2xl font-black text-slate-900 mt-1">의심 연결</h3>
+                <p class="text-sm text-slate-600 mt-2 font-semibold max-w-2xl leading-relaxed">
+                  (의심 정황) 기업과 범죄단체의 연계 구조가 포착됩니다. 각 기관의 정보공유 및 협력이 필요합니다.
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="tag tag-ok"><i class="fas fa-shield"></i> SECURE</span>
+                <span class="tag tag-c"><i class="fas fa-satellite-dish"></i> INDEXED</span>
+                <span class="tag tag-warn"><i class="fas fa-lock"></i> RESTRICTED</span>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-white/90 border border-slate-200 rounded-2xl p-5">
+                <p class="font-black text-blue-700">관리 원칙</p>
+                <p class="text-xs text-slate-600 mt-2 font-semibold leading-relaxed">
+                  기관 간 관할은 분리되며, 사건 성격에 따라 교차 협조가 이뤄집니다.
+                </p>
+              </div>
+              <div class="bg-white/90 border border-slate-200 rounded-2xl p-5">
+                <p class="font-black text-blue-700">정보 취급</p>
+                <p class="text-xs text-slate-600 mt-2 font-semibold leading-relaxed">
+                  매칭률/침식도는 개인 기밀. 승인 없이 외부 공유 금지.
+                </p>
+              </div>
+              <div class="bg-white/90 border border-slate-200 rounded-2xl p-5">
+                <p class="font-black text-blue-700">현장 주의</p>
+                <p class="text-xs text-slate-600 mt-2 font-semibold leading-relaxed">
+                  적대 세력 접촉 시 단독 행동 금지. “확보보다 보고” 우선.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 5) WANTED PAGE -->
+  <div id="wanted" class="page-content max-w-7xl mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <section>
+        <h3 class="text-2xl font-black mb-6 flex items-center border-l-4 border-red-600 pl-4 text-red-700">
+          적대 세력 요약 <span class="ml-3 text-xs font-normal text-slate-400 uppercase tracking-widest">Hostile Index</span>
+        </h3>
+        <div id="enemyOrgCards" class="space-y-4"></div>
+
+        <div class="mt-8 glass-panel p-5 rounded-2xl border border-red-100">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-[10px] font-black text-red-600 header-font tracking-widest">WANTED FILTER</p>
+              <p class="text-sm font-black text-slate-800 mt-1">수배자 검색 · 필터</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[10px] font-black text-slate-400 header-font tracking-widest">RESULT</p>
+              <p class="text-sm font-black text-slate-800"><span id="wantedCount">0</span> / <span id="wantedTotal">0</span></p>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="relative">
+              <i class="fas fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input id="wantedSearch" type="text"
+                     class="w-full pl-9 pr-3 py-3 rounded-xl border border-slate-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-red-200 font-semibold text-sm"
+                     placeholder="이름/조직/키워드 검색">
+            </div>
+
+            <button id="wantedReset"
+                    class="w-full py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-black text-slate-700 flex items-center justify-center gap-2">
+              <i class="fas fa-rotate-right"></i> 초기화
+            </button>
+
+            <select id="wantedOrg"
+                    class="w-full px-3 py-3 rounded-xl border border-slate-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-red-200 font-semibold text-sm">
+              <option value="ALL">조직: 전체</option>
+              <option value="파라곤">조직: 파라곤</option>
+              <option value="제네시스">조직: 제네시스</option>
+            </select>
+
+            <select id="wantedGrade"
+                    class="w-full px-3 py-3 rounded-xl border border-slate-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-red-200 font-semibold text-sm">
+              <option value="ALL">등급: 전체</option>
+              <option value="S">등급: S급</option>
+              <option value="A">등급: A급</option>
+              <option value="UNKNOWN">등급: 미상</option>
+            </select>
+
+            <select id="wantedRisk"
+                    class="w-full px-3 py-3 rounded-xl border border-slate-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-red-200 font-semibold text-sm">
+              <option value="ALL">위험도: 전체</option>
+              <option value="최상">위험도: 최상</option>
+              <option value="매우 높음">위험도: 매우 높음</option>
+              <option value="높음">위험도: 높음</option>
+            </select>
+
+            <select id="wantedSort"
+                    class="w-full px-3 py-3 rounded-xl border border-slate-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-red-200 font-semibold text-sm">
+              <option value="DEFAULT">정렬: 기본</option>
+              <option value="RISK_DESC">정렬: 위험도 높은순</option>
+              <option value="NAME_ASC">정렬: 이름 오름차순</option>
+            </select>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="tag tag-bad"><i class="fas fa-skull-crossbones"></i> WANTED</span>
+            <span class="tag tag-warn"><i class="fas fa-lock"></i> RESTRICTED</span>
+            <span class="tag tag-c"><i class="fas fa-satellite-dish"></i> INDEXED</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-black mb-6 flex items-center border-l-4 border-red-600 pl-4 text-red-700">
+          현상 수배 명단 <span class="ml-3 text-xs font-normal text-slate-400 uppercase tracking-widest">Wanted List</span>
+        </h3>
+
+        <div id="wantedGrid" class="space-y-4"></div>
+
+        <div id="wantedEmpty" class="hidden mt-4 p-6 rounded-2xl border border-slate-200 bg-white text-center">
+          <p class="font-black text-slate-800">검색 조건에 해당하는 수배자가 없습니다.</p>
+          <p class="text-xs text-slate-500 font-semibold mt-2">필터를 초기화하거나 검색어를 줄여보세요.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- FOOTER (Partner banners: LOGOS REMOVED) -->
+  <footer class="mt-20 bg-slate-100 py-12 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+
+      <div class="mb-10">
+        <h4 class="font-black text-slate-700 flex items-center">
+          <span class="w-1 h-5 bg-blue-600 mr-2"></span>연계 기관 배너
+        </h4>
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mt-4">
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <p class="text-xs font-black text-slate-800">중앙청사</p>
+            <p class="text-[10px] font-black text-slate-400 header-font tracking-widest">CENTRAL HQ</p>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <p class="text-xs font-black text-slate-800">게이트 대응국</p>
+            <p class="text-[10px] font-black text-slate-400 header-font tracking-widest">GATE RESPONSE</p>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <p class="text-xs font-black text-slate-800">관리국</p>
+            <p class="text-[10px] font-black text-slate-400 header-font tracking-widest">E-G MGMT</p>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <p class="text-xs font-black text-slate-800">침식 의료센터</p>
+            <p class="text-[10px] font-black text-slate-400 header-font tracking-widest">EROSION MED</p>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <p class="text-xs font-black text-slate-800">보안망</p>
+            <p class="text-[10px] font-black text-slate-400 header-font tracking-widest">SECURENET</p>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <p class="text-xs font-black text-slate-800">현장훈련학교</p>
+            <p class="text-[10px] font-black text-slate-400 header-font tracking-widest">FIELD OPS</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center mb-10 space-y-6 md:space-y-0 opacity-80">
+        <div class="flex flex-wrap gap-x-10 gap-y-2 items-center">
+          <span class="text-lg font-black header-font text-slate-800">CENTRAL HQ</span>
+          <span class="text-lg font-black header-font text-slate-800">E-G MANAGEMENT</span>
+          <span class="text-lg font-black header-font text-slate-800">SASEONG CORP</span>
+          <span class="text-lg font-black header-font text-slate-800">SECURENET</span>
+        </div>
+        <div class="flex space-x-6 text-xs text-slate-500 font-black">
+          <span>개인정보처리방침</span>
+          <span>보안가이드라인</span>
+          <span>내부망접속(VPN)</span>
+        </div>
+      </div>
+
+      <div class="text-center text-[10px] text-slate-400 space-y-1">
+        <p>본 사이트의 모든 데이터는 (가상) 국가 보안 체계에 의해 보호됩니다. 무단 복제 및 유출 금지.</p>
+        <p class="header-font uppercase tracking-widest">&copy; 2024 CENTRAL MILITARY ADMINISTRATION. ALL LOGS SECURED.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-label="상세 카드">
+    <div class="modal-card">
+      <div class="relative h-60 overflow-hidden" style="background:#0b1220;">
+        <div class="absolute inset-0 p-6">
+          <!-- ✅ 여기 헤더는 3종류(TF/기관/수배)로 동적으로 교체됨 -->
+          <div id="modalHeaderBox"
+               class="imgbox rounded-2xl border border-slate-700 bg-slate-900"
+               data-img="modal_header"
+               data-alt="모달 상단 배너 이미지"></div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent text-white">
+          <div class="flex items-end justify-between gap-6">
+            <div>
+              <h2 id="mName" class="text-3xl md:text-4xl font-black mb-1">이름</h2>
+              <p id="mMeta" class="text-cyan-300 font-black text-sm tracking-widest">META</p>
+            </div>
+            <div class="text-right">
+              <span id="mAbility" class="block text-xl font-black header-font">ABILITY</span>
+              <span id="mExtra" class="text-[10px] opacity-70 font-black">EXTRA</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="mCloseBtn" type="button" class="absolute top-4 right-4 text-white/60 hover:text-white text-3xl p-2 transition-colors" aria-label="닫기">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="p-8 modal-body max-h-[520px] overflow-y-auto bg-white">
+        <div class="kv" id="mKv"></div>
+        <div class="mt-8 flex items-center space-x-4">
+          <div class="flex-grow h-px bg-slate-100"></div>
+          <div class="text-[10px] text-slate-300 font-black header-font uppercase tracking-widest">Verified by Central Command</div>
+          <div class="flex-grow h-px bg-slate-100"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // ✅ 이미지 링크는 여기만 채우면 됨 (주소만 넣기)
+    // =====================================================
+    const IMG_SRC = {
+      // MAIN
+      main_hero: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/MIL.png",
+
+      // TF486
+      tf486_hero: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/HEAD.png",
+      tf_castor: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/cas.png",
+      tf_pollux: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/poll.png",
+      tf_seol: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/sel.png",
+      tf_do: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/do.png",
+      tf_cha: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/cha.png",
+
+      // INSTITUTIONS - 주요 인물
+      ally_kangjaein: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/gang.png",
+      ally_seojiyeon: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/seo.png",
+      ally_choikangmun: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/choi.png",
+      ally_kangtaehyuk: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/lic.png",
+      ally_kimihyun: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/lic.png",
+
+      // WANTED
+      wanted_molech: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/mol.png",
+      wanted_adra: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/ad.png",
+      wanted_asta: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/as.png",
+      wanted_helena: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/hl.png",
+
+      // MODAL HEADER: 3종 (TF / 기관 / 수배)
+      modal_header_tf: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/TRA.png",
+      modal_header_inst: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/CEN.png",
+      modal_header_wanted: "https://raw.githubusercontent.com/jayjane888/gate/refs/heads/main/SL.png",
+
+      // MODAL HEADER (공통 fallback - 비워도 됨)
+      modal_header: ""
+    };
+
+    // =====================================================
+    // 공용: data-img 영역에 이미지 자동 주입 (없으면 placeholder)
+    // =====================================================
+    function mountImages() {
+      const nodes = document.querySelectorAll("[data-img]");
+      nodes.forEach(node => {
+        const key = node.getAttribute("data-img");
+        const alt = node.getAttribute("data-alt") || key;
+        const src = (IMG_SRC[key] || "").trim();
+
+        node.innerHTML = "";
+        node.classList.add("imgbox");
+
+        if (src) {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = alt;
+          img.loading = "lazy";
+          node.appendChild(img);
+        } else {
+          const ph = document.createElement("div");
+          ph.className = "image-placeholder ph";
+          ph.innerHTML = `<span>[${alt}]</span>`;
+          node.appendChild(ph);
+        }
+      });
+    }
+
+    // =====================================================
+    // DATA
+    // =====================================================
+    const TF486 = [
+      { imgKey:"tf_castor", name:'카스토르', meta:'MALE | 29 | TEAM LEADER | S-CLASS', ability:'EARTH / 대지', extra:'MBTI: ENFJ (2w3)', kv:{
+        '직위':'팀장','등급/능력':'S급 / 대지','외모':'연갈색 머리, 붉은 눈',
+        '성격':'ENFJ(2w3) + 외유내강 + 능구렁이 + 과보호','말투':'존댓말 · 부드러움 · 유혹적',
+        '특징':'친밀함 속에 선 긋기 + 동생 관련 이성상실','목표':'팀 생존 + 동생의 행복'
+      }},
+      { imgKey:"tf_pollux", name:'폴룩스', meta:'MALE | 29 | STRIKER | S-CLASS', ability:'FLAME / 화염', extra:'MBTI: ESTP (7w8)', kv:{
+        '직위':'팀원','등급/능력':'S급 / 화염','외모':'붉은 머리, 붉은 눈',
+        '성격':'ESTP(7w8) + 쾌락주의 + 분조장 + 인정욕구','말투':'반말 · 직설적 · 비속어',
+        '특징':'감정기복 심함 + 형제 의존도 高','목표':'최강 증명 + 형의 인정'
+      }},
+      { imgKey:"tf_seol", name:'설한결', meta:'MALE | 23 | CONTROL | S-CLASS', ability:'ICE / 얼음', extra:'MBTI: INFP (6w5)', kv:{
+        '직위':'팀원','등급/능력':'S급 / 얼음','외모':'헝클어진 흑발, 안경, 창백함',
+        '성격':'INFP(6w5) + 회피형 + 유리멘탈 + 자낮','말투':'말더듬 · 소심함 · 말끝 흐림',
+        '특징':'극도의 긴장 + 불안하면 안경 만짐 + 혼잣말','목표':'능력 통제 + 1인분 하기'
+      }},
+      { imgKey:"tf_do", name:'도기범', meta:'MALE | 30 | VICE LEADER | S-CLASS', ability:'PHYSICAL / 강화', extra:'MBTI: ISTJ (1w9)', kv:{
+        '직위':'부팀장','등급/능력':'S급 / 신체강화','외모':'흑발, 금안, 흉터',
+        '성격':'ISTJ(1w9) + 원칙주의 + 냉정 + 강박증 + 츤데레','말투':'단답 · 군대식 · 딱딱함',
+        '특징':'팔짱 + 무력행사 선호 + 차제이와 견원지간','목표':'임무 완수 + 동료 보호'
+      }},
+      { imgKey:"tf_cha", name:'차제이', meta:'MALE | 32 | INFILTRATION | S-CLASS', ability:'MOVE / 이동', extra:'MBTI: ENTP (8w7)', kv:{
+        '직위':'팀원','등급/능력':'S급 / 이동','외모':'백발 포니테일, 흑안, 뱀같은 눈',
+        '성격':'ENTP(8w7) + 소시오패스 + 통제광 + 집착 + 매력적','말투':'나긋함 · 비꼼 · 가스라이팅',
+        '특징':'개인공간 침범 + 도기범과 앙숙','목표':'완전한 자유'
+      }},
+    ];
+
+    const AllyOrgs = [
+      { key:'mil', name:'국가 군사부', badge:{text:'공공기관', cls:'tag tag-ok'},
+        desc:'국가 수호 및 국민 보호. 일반군/에스퍼군으로 구분. C등급 이상 발현자 활용.' },
+      { key:'egm', name:'에스퍼-가이드 관리국', badge:{text:'공공기관', cls:'tag tag-ok'},
+        desc:'등급판정·교육·매칭·보호·배치 총괄. 강제 매칭은 법적 불가. 가이드 안전 전담 부대 운용.' },
+      { key:'sas', name:'게이트 기업 ‘사성’', badge:{text:'사기업', cls:'tag tag-warn'},
+        desc:'게이트 자원 연구/상업적 활용, 약물 및 장비 개발' },
+    ];
+
+    const AllyPeople = [
+      { imgKey:"ally_kangjaein", name:'강재인', meta:'국가 군사부 · 총장', ability:'A급 / 물질강화', extra:'56세 · 진중/신중', kv:{
+        '성별/나이':'♂ / 56세','등급/능력':'A급 · 물질강화','외모':'새치 흑발 · 흑안','성향':'진중 · 신중',
+        '비고':'군사부 총책임자. 공존 정책의 중심.'
+      }},
+      { imgKey:"ally_seojiyeon", name:'서지연', meta:'국가 군사부 · 정보부 요원', ability:'C급 / 은신', extra:'32세 · 사무적', kv:{
+        '성별/나이':'♀ / 32세','등급/능력':'C급 · 은신','외모':'갈색 장발 · 흑안','성향':'사무적',
+        '비고':'현장보다 데이터/비밀 공작 지원에 특화.'
+      }},
+      { imgKey:"ally_choikangmun", name:'최강문', meta:'국가 군사부 · 중장', ability:'A급 / 파동', extra:'55세 · 까칠/극단적', kv:{
+        '성별/나이':'♂ / 55세','등급/능력':'A급 · 파동','외모':'흑발 · 갈안','성향':'까칠 · 극단적',
+        '비고':'강경 노선. 통제 우선 시각.'
+      }},
+      { imgKey:"ally_kangtaehyuk", name:'강태혁', meta:'사성 · 회장', ability:'일반인', extra:'58세 · 탐욕', kv:{
+        '성별/나이':'♂ / 58세','등급/능력':'일반인','성향':'탐욕','비고':'상업적 이익 우선.'
+      }},
+      { imgKey:"ally_kimihyun", name:'김이현', meta:'사성 · 비서', ability:'B급 / 사이코메트리', extra:'32세 · 소심', kv:{
+        '성별/나이':'♂ / 32세','등급/능력':'B급 · 사이코메트리','성향':'소심','비고':'기밀 정보 취급 가능성 높음.'
+      }},
+    ];
+
+    const EnemyOrgs = [
+      { name:'반군조직 파라곤', badge:{text:'🔒 적대', cls:'tag tag-bad'},
+        desc:'⚠️ 테러/정보 유출 의심 / “모든 발현자는 진화한 우월개체로서 위에 서야한다.”' },
+      { name:'제네시스 연구소', badge:{text:'🔒 적대', cls:'tag tag-bad'},
+        desc:'⚠️ 비윤리적 연구 의심' },
+    ];
+
+    const Wanted = [
+      { imgKey:"wanted_molech", name:'몰렉 (Molech)', org:'파라곤', grade:'S', risk:'최상',
+        meta:'파라곤 · 보스 / Guide', ability:'S급 / 가이드', extra:'32세 · 카리스마/광기', kv:{
+          '성별/나이':'♂ / 32세','등급/분류':'S급 · 가이드','외모':'금발 장발 · 흑안','성향':'카리스마 · 광기',
+          '위험도':'최상','비고':'조직 이념의 중심'
+        }},
+      { imgKey:"wanted_adra", name:'아드라 (Adra)', org:'파라곤', grade:'S', risk:'매우 높음',
+        meta:'파라곤 · 간부 / Esper', ability:'S급 / 강철화', extra:'28세 · 냉철/단답', kv:{
+          '성별/나이':'♂ / 28세','등급/능력':'S급 · 강철화','외모':'흑인 · 드레드 흑발 · 금안','성향':'단답 · 냉철',
+          '위험도':'매우 높음','비고':'근접/방어 강점 추정'
+        }},
+      { imgKey:"wanted_asta", name:'아스타 (Asta)', org:'파라곤', grade:'A', risk:'높음',
+        meta:'파라곤 · 간부 / Esper', ability:'A급 / 매혹', extra:'25세 · 채찍 사용', kv:{
+          '성별/나이':'♀ / 25세','등급/능력':'A급 · 매혹','외모':'흑발 트윈테일 · 청안','성향':'광기 · 나르시스트',
+          '무장':'채찍 사용','위험도':'높음','비고':'정신 교란/유혹 계열 주의'
+        }},
+      { imgKey:"wanted_helena", name:'Dr. 헬레나', org:'제네시스', grade:'UNKNOWN', risk:'최상',
+        meta:'제네시스 연구소 · 소장', ability:'정보 제한', extra:'35세 · 금발/적안', kv:{
+          '성별/나이':'♀ / 35세','등급/능력':'미상(정보 제한)','외모':'금발 · 적안','성향':'냉혹 · 자부심',
+          '위험도':'최상','비고':'비윤리적 연구 핵심 인물로 의심됨'
+        }},
+    ];
+
+    // =====================================================
+    // SPA ROUTER
+    // =====================================================
+    const pages = ['main','world','tf486','institutions','wanted'];
+
+    function setActiveTab(view){
+      document.querySelectorAll('.nav-link').forEach(btn=>{
+        btn.classList.toggle('active-tab', btn.dataset.view === view);
+      });
+      document.querySelectorAll('.drawer-link').forEach(btn=>{
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+    }
+
+    function showPage(view, push=true){
+      pages.forEach(p=>{
+        const el = document.getElementById(p);
+        if(!el) return;
+        el.classList.toggle('active', p === view);
+      });
+      setActiveTab(view);
+
+      if(push){
+        const url = new URL(location.href);
+        url.hash = view === 'main' ? '' : '#' + view;
+        history.pushState({view}, '', url);
+      }
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // Drawer
+    const drawer = document.getElementById('drawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const openDrawerBtn = document.getElementById('openDrawerBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+    function setDrawer(open){
+      drawer.classList.toggle('active', open);
+      drawerOverlay.classList.toggle('active', open);
+      document.body.style.overflow = open ? 'hidden' : 'auto';
+    }
+
+    openDrawerBtn?.addEventListener('click', ()=> setDrawer(true));
+    closeDrawerBtn?.addEventListener('click', ()=> setDrawer(false));
+    drawerOverlay?.addEventListener('click', ()=> setDrawer(false));
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape' && drawer.classList.contains('active')) setDrawer(false);
+    });
+
+    document.querySelectorAll('[data-view]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const v = btn.dataset.view;
+        showPage(v, true);
+        if(drawer.classList.contains('active')) setDrawer(false);
+      });
+    });
+
+    window.addEventListener('popstate', (e)=>{
+      const v = (e.state && e.state.view) ? e.state.view : (location.hash.replace('#','') || 'main');
+      showPage(pages.includes(v) ? v : 'main', false);
+    });
+
+    const initial = location.hash.replace('#','') || 'main';
+    showPage(pages.includes(initial) ? initial : 'main', false);
+
+    // =====================================================
+    // MODAL (3종 헤더: TF / 기관 / 수배)
+    // =====================================================
+    const modal = document.getElementById('detailModal');
+    const mName = document.getElementById('mName');
+    const mMeta = document.getElementById('mMeta');
+    const mAbility = document.getElementById('mAbility');
+    const mExtra = document.getElementById('mExtra');
+    const mKv = document.getElementById('mKv');
+    const mCloseBtn = document.getElementById('mCloseBtn');
+    const modalHeaderBox = document.getElementById('modalHeaderBox');
+
+    const HEADER_KEY_BY_TYPE = {
+      tf: 'modal_header_tf',
+      inst: 'modal_header_inst',
+      wanted: 'modal_header_wanted'
+    };
+
+    function setModalHeaderType(type, titleText){
+      const preferred = HEADER_KEY_BY_TYPE[type] || 'modal_header';
+      // 우선순위: 타입별 헤더(이미지 존재) -> 공통 헤더(이미지 존재) -> 플레이스홀더
+      const useKey = (IMG_SRC[preferred] || '').trim()
+        ? preferred
+        : ((IMG_SRC['modal_header'] || '').trim() ? 'modal_header' : preferred);
+
+      modalHeaderBox.setAttribute('data-img', useKey);
+      modalHeaderBox.setAttribute('data-alt', (titleText ? `${titleText} 모달 헤더 이미지` : '모달 상단 배너 이미지'));
+    }
+
+    function openModal({name, meta, ability, extra, kv, headerType}){
+      mName.textContent = name || '';
+      mMeta.textContent = meta || '';
+      mAbility.textContent = ability || '';
+      mExtra.textContent = extra || '';
+      mKv.innerHTML = '';
+
+      Object.entries(kv || {}).forEach(([k,v])=>{
+        const kk = document.createElement('div');
+        kk.className = 'k';
+        kk.textContent = k;
+
+        const vv = document.createElement('div');
+        vv.className = 'v';
+        vv.textContent = v;
+
+        mKv.appendChild(kk);
+        mKv.appendChild(vv);
+      });
+
+      // ✅ 3종 헤더 적용
+      setModalHeaderType(headerType || 'inst', name || '');
+
+      // 변경 반영
+      mountImages();
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(){
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    mCloseBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && modal.classList.contains('active')) closeModal(); });
+
+    // =====================================================
+    // RENDER: TF486
+    // =====================================================
+    const tfGrid = document.getElementById('tf486Grid');
+    TF486.forEach(ch=>{
+      const el = document.createElement('div');
+      el.className = 'neo-card cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm';
+
+      const roleText = (ch.meta.split('|')[2]||'AGENT').trim();
+      const subAbility = (ch.ability.split('/')[1]||'').trim();
+
+      el.innerHTML = `
+        <div class="h-64 rounded-2xl overflow-hidden border border-slate-200 bg-white">
+          <div class="imgbox" data-img="${ch.imgKey}" data-alt="${ch.name} 이미지"></div>
+        </div>
+        <div class="p-4 text-center">
+          <div class="text-[10px] text-blue-600 font-black mb-1 header-font tracking-widest">${roleText}</div>
+          <div class="text-lg font-black">${ch.name}</div>
+          <div class="mt-2 flex justify-center space-x-1">
+            <span class="tag tag-s">S급</span>
+            <span class="tag tag-c">${subAbility || '분류'}</span>
+          </div>
+        </div>
+      `;
+      el.addEventListener('click', ()=>{
+        openModal({ name: ch.name, meta: ch.meta, ability: ch.ability, extra: ch.extra, kv: ch.kv, headerType: 'tf' });
+      });
+      tfGrid.appendChild(el);
+    });
+
+    // =====================================================
+    // RENDER: Institutions
+    // =====================================================
+    const allyOrgList = document.getElementById('allyOrgList');
+    AllyOrgs.forEach(org=>{
+      const row = document.createElement('div');
+      row.className = 'p-5 glass-panel rounded-2xl hover:border-blue-300 transition-all cursor-pointer';
+      row.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h4 class="font-black text-lg">${org.name}</h4>
+            <p class="text-xs text-slate-500 font-semibold mt-1 leading-relaxed">${org.desc}</p>
+          </div>
+          <div class="${org.badge.cls}">${org.badge.text}</div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span class="tag tag-c"><i class="fas fa-badge-check"></i> INDEX</span>
+          <span class="tag tag-ok"><i class="fas fa-network-wired"></i> LINKED</span>
+        </div>
+      `;
+      row.addEventListener('click', ()=>{
+        openModal({
+          name: org.name,
+          meta: 'INSTITUTION FILE',
+          ability: org.badge.text,
+          extra: '기관 요약 기록',
+          kv: { '분류': org.badge.text, '설명': org.desc, '참고': '기관은 “개별 세력”으로 독립 운영됩니다.' },
+          headerType: 'inst'
+        });
+      });
+      allyOrgList.appendChild(row);
+    });
+
+    const allyPeopleGrid = document.getElementById('allyPeopleGrid');
+    AllyPeople.forEach(p=>{
+      const card = document.createElement('div');
+      card.className = 'neo-card cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm flex gap-4 p-5';
+      card.innerHTML = `
+        <div class="w-24 h-32 rounded-xl overflow-hidden border border-slate-200 bg-white flex-shrink-0">
+          <div class="imgbox" data-img="${p.imgKey}" data-alt="${p.name} 사진"></div>
+        </div>
+        <div class="flex-grow">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h4 class="font-black text-lg">${p.name}</h4>
+              <p class="text-xs text-blue-600 font-black uppercase">${p.meta}</p>
+            </div>
+            <div class="tag tag-a">${p.ability}</div>
+          </div>
+          <p class="text-xs text-slate-500 font-semibold mt-2">${p.extra}</p>
+        </div>
+      `;
+      card.addEventListener('click', ()=> openModal({ name:p.name, meta:p.meta, ability:p.ability, extra:p.extra, kv:p.kv, headerType:'inst' }) );
+      allyPeopleGrid.appendChild(card);
+    });
+
+    // =====================================================
+    // RENDER: Wanted page
+    // =====================================================
+    const enemyOrgCards = document.getElementById('enemyOrgCards');
+    EnemyOrgs.forEach(o=>{
+      const card = document.createElement('div');
+      card.className = 'p-5 bg-red-50 border-2 border-red-100 rounded-2xl hover:border-red-400 transition-all cursor-pointer relative overflow-hidden';
+      card.innerHTML = `
+        <div class="absolute -right-4 -top-4 text-6xl text-red-100 opacity-50"><i class="fas fa-biohazard"></i></div>
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h4 class="font-black text-lg text-red-900">${o.name}</h4>
+            <p class="text-xs text-red-700 mt-2 leading-relaxed font-semibold">${o.desc}</p>
+          </div>
+          <div class="${o.badge.cls}">${o.badge.text}</div>
+        </div>
+      `;
+      card.addEventListener('click', ()=>{
+        openModal({
+          name:o.name, meta:'HOSTILE ORGANIZATION', ability:o.badge.text, extra:'보안 등급에 따라 상세 제한',
+          kv:{ '상태': o.badge.text, '개요': o.desc, '주의': '작전 승인 없이 단독 접촉 금지' },
+          headerType:'wanted'
+        });
+      });
+      enemyOrgCards.appendChild(card);
+    });
+
+    const wantedGrid = document.getElementById('wantedGrid');
+    const wantedEmpty = document.getElementById('wantedEmpty');
+    const wantedCount = document.getElementById('wantedCount');
+    const wantedTotal = document.getElementById('wantedTotal');
+
+    const wantedSearch = document.getElementById('wantedSearch');
+    const wantedOrg = document.getElementById('wantedOrg');
+    const wantedGrade = document.getElementById('wantedGrade');
+    const wantedRisk = document.getElementById('wantedRisk');
+    const wantedSort = document.getElementById('wantedSort');
+    const wantedReset = document.getElementById('wantedReset');
+
+    const riskRank = (r)=>{
+      if(r === '최상') return 3;
+      if(r === '매우 높음') return 2;
+      if(r === '높음') return 1;
+      return 0;
+    };
+
+    function applyWantedFilters(){
+      const q = (wantedSearch?.value || '').trim().toLowerCase();
+      const org = wantedOrg?.value || 'ALL';
+      const grade = wantedGrade?.value || 'ALL';
+      const risk = wantedRisk?.value || 'ALL';
+      const sort = wantedSort?.value || 'DEFAULT';
+
+      let list = [...Wanted];
+
+      if(q){
+        list = list.filter(w=>{
+          const hay = [
+            w.name, w.org, w.grade, w.risk, w.meta, w.ability, w.extra,
+            ...Object.keys(w.kv||{}), ...Object.values(w.kv||{})
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+      if(org !== 'ALL') list = list.filter(w=> w.org === org);
+      if(grade !== 'ALL') list = list.filter(w=> w.grade === grade);
+      if(risk !== 'ALL') list = list.filter(w=> w.risk === risk);
+
+      if(sort === 'RISK_DESC'){
+        list.sort((a,b)=> riskRank(b.risk)-riskRank(a.risk) || a.name.localeCompare(b.name,'ko'));
+      } else if(sort === 'NAME_ASC'){
+        list.sort((a,b)=> a.name.localeCompare(b.name,'ko'));
+      }
+
+      return list;
+    }
+
+    function renderWanted(){
+      const filtered = applyWantedFilters();
+      wantedGrid.innerHTML = '';
+
+      wantedTotal.textContent = String(Wanted.length);
+      wantedCount.textContent = String(filtered.length);
+
+      if(filtered.length === 0){
+        wantedEmpty.classList.remove('hidden');
+        mountImages();
+        return;
+      } else {
+        wantedEmpty.classList.add('hidden');
+      }
+
+      filtered.forEach(w=>{
+        const row = document.createElement('div');
+        row.className = 'p-5 bg-white rounded-2xl border border-slate-200 hover:border-red-300 hover:shadow-lg transition-all cursor-pointer flex gap-5';
+
+        const gradeLabel = (w.grade === 'UNKNOWN') ? '미상' : (w.grade + '급');
+
+        row.innerHTML = `
+          <div class="w-24 h-32 rounded-xl overflow-hidden border border-slate-200 bg-white flex-shrink-0">
+            <div class="imgbox" data-img="${w.imgKey}" data-alt="${w.name} 사진"></div>
+          </div>
+          <div class="flex-grow">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h4 class="font-black text-lg">${w.name}</h4>
+                <p class="text-xs font-black text-red-600 uppercase">${w.meta}</p>
+              </div>
+              <div class="tag tag-bad">WANTED</div>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="tag ${w.grade === 'S' ? 'tag-s' : (w.grade === 'A' ? 'tag-a' : 'tag-warn')}">${gradeLabel}</span>
+              <span class="tag tag-c">${w.org}</span>
+              <span class="tag ${w.risk === '최상' ? 'tag-bad' : (w.risk === '매우 높음' ? 'tag-warn' : 'tag-a')}">위험도: ${w.risk}</span>
+            </div>
+            <p class="text-xs text-slate-500 font-semibold mt-2">클릭하여 상세 기록 열람</p>
+          </div>
+        `;
+        row.addEventListener('click', ()=> openModal({ name:w.name, meta:w.meta, ability:w.ability, extra:w.extra, kv:w.kv, headerType:'wanted' }) );
+        wantedGrid.appendChild(row);
+      });
+
+      mountImages();
+    }
+
+    function bindWantedUI(){
+      const els = [wantedSearch, wantedOrg, wantedGrade, wantedRisk, wantedSort];
+      els.forEach(el=>{
+        if(!el) return;
+        el.addEventListener('input', renderWanted);
+        el.addEventListener('change', renderWanted);
+      });
+      wantedReset?.addEventListener('click', ()=>{
+        wantedSearch.value = '';
+        wantedOrg.value = 'ALL';
+        wantedGrade.value = 'ALL';
+        wantedRisk.value = 'ALL';
+        wantedSort.value = 'DEFAULT';
+        renderWanted();
+      });
+    }
+
+    bindWantedUI();
+
+    // =====================================================
+    // ✅ 초기 이미지 주입 + 초기 렌더
+    // =====================================================
+    mountImages();
+    renderWanted();
+    // =====================================================
+    // CURSOR FOLLOW: "보안접속"
+    // =====================================================
+    (() => {
+      const tag = document.getElementById('cursorSecureTag');
+      if (!tag) return;
+
+      // 커서에서 살짝 떨어진 위치(오프셋)
+      const OFFSET_X = 13;
+      const OFFSET_Y = 15;
+
+      // 성능을 위해 rAF로 위치 갱신
+      let mx = -9999, my = -9999;
+      let rafId = null;
+
+      function applyPos() {
+        rafId = null;
+        tag.style.transform = `translate(${mx + OFFSET_X}px, ${my + OFFSET_Y}px)`;
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if (!tag.classList.contains('on')) tag.classList.add('on');
+        if (rafId == null) rafId = requestAnimationFrame(applyPos);
+      }, { passive: true });
+
+      window.addEventListener('mouseenter', () => tag.classList.add('on'));
+      window.addEventListener('mouseleave', () => tag.classList.remove('on'));
+
+      // 모바일/터치에서는 굳이 안 보이게(원하면 제거 가능)
+      window.addEventListener('touchstart', () => tag.classList.remove('on'), { passive: true });
+    })();
+
+  </script>
+</body>
+</html>
